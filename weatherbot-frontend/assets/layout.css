@@ -1,0 +1,29 @@
+/* assets/layout.css
+   Page shell, content wrapper, spacing between page and header
+*/
+
+.page-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 28px 24px 60px;
+}
+
+/* Page-level spacing helpers */
+.dashboard-page,
+.history-page,
+.locations-page,
+.settings-page {
+  /* Pages fade in on mount */
+}
+
+/* Stack spacing between sections on each page */
+.history-page > * + *,
+.dashboard-page > * + *,
+.settings-page > * + *,
+.locations-page > * + * {
+  margin-top: 0; /* gaps handled by flex/grid gap or explicit margins */
+}
+
+@media (max-width: 768px) {
+  .page-content { padding: 16px 12px 40px; }
+}

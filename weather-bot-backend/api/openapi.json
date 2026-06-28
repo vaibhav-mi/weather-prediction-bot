@@ -1,0 +1,185 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Weather Bot API",
+    "version": "1.0.0",
+    "description": "API for image-based weather predictions"
+  },
+  "servers": [
+    { "url": "http://localhost:5000", "description": "Local server" }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "summary": "API info",
+        "responses": { "200": { "description": "API info" } }
+      }
+    },
+    "/api/predict": {
+      "post": {
+        "summary": "Upload image for weather prediction",
+        "security": [{ "ApiKeyAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "image": { "type": "string", "format": "binary" },
+                  "location": { "type": "string" }
+                },
+                "required": ["image"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Prediction result",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/PredictionResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/predictions": {
+      "get": {
+        "summary": "Get prediction history",
+        "security": [{ "ApiKeyAuth": [] }],
+        "parameters": [
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "default": 100 } },
+          { "name": "location", "in": "query", "schema": { "type": "string" } },
+          { "name": "days", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of predictions",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PredictionListResponse" } } }
+          }
+        }
+      }
+    },
+    "/api/predictions/latest": {
+      "get": {
+        "summary": "Get latest prediction",
+        "security": [{ "ApiKeyAuth": [] }],
+        "parameters": [
+          { "name": "location", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Latest prediction", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PredictionRecord" } } } }, "404": { "description": "No predictions found" } }
+      }
+    },
+    "/api/predictions/stats": {
+      "get": {
+        "summary": "Get prediction statistics",
+        "security": [{ "ApiKeyAuth": [] }],
+        "parameters": [
+          { "name": "days", "in": "query", "schema": { "type": "integer", "default": 7 } }
+        ],
+        "responses": { "200": { "description": "Statistics", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/StatsResponse" } } } } }
+      }
+    },
+    "/api/status": {
+      "get": {
+        "summary": "Get system health status",
+        "security": [{ "ApiKeyAuth": [] }],
+        "responses": { "200": { "description": "System health", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/StatusResponse" } } } } }
+      }
+    },
+    "/api/categories": {
+      "get": {
+        "summary": "Get weather categories",
+        "responses": { "200": { "description": "Categories list", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CategoriesResponse" } } } } }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuth": { "type": "apiKey", "in": "header", "name": "X-API-KEY" }
+    },
+    "schemas": {
+      "PredictionResponse": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean" },
+          "data": { "$ref": "#/components/schemas/PredictionResult" },
+          "timestamp": { "type": "string", "format": "date-time" }
+        }
+      },
+      "PredictionResult": {
+        "type": "object",
+        "properties": {
+          "weather": { "type": "string" },
+          "confidence": { "type": "number", "format": "float" },
+          "all_predictions": { "type": "object", "additionalProperties": { "type": "number", "format": "float" } },
+          "processing_time": { "type": "number", "format": "float" },
+          "timestamp": { "type": "string", "format": "date-time" },
+          "location": { "type": "string" },
+          "image_path": { "type": "string" }
+        }
+      },
+      "PredictionRecord": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "timestamp": { "type": "string", "format": "date-time" },
+          "image_path": { "type": "string" },
+          "predicted_weather": { "type": "string" },
+          "confidence": { "type": "number" },
+          "all_predictions": { "type": "object" },
+          "location": { "type": "string" },
+          "model_version": { "type": "string" },
+          "processing_time": { "type": "number" }
+        }
+      },
+      "PredictionListResponse": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean" },
+          "data": {
+            "type": "object",
+            "properties": {
+              "predictions": { "type": "array", "items": { "$ref": "#/components/schemas/PredictionRecord" } },
+              "count": { "type": "integer" }
+            }
+          },
+          "timestamp": { "type": "string", "format": "date-time" }
+        }
+      },
+      "StatsResponse": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean" },
+          "data": {
+            "type": "object",
+            "properties": {
+              "total_predictions": { "type": "integer" },
+              "by_weather": { "type": "object", "additionalProperties": { "type": "object", "properties": { "count": { "type": "integer" }, "avg_confidence": { "type": "number" } } } }
+            }
+          },
+          "timestamp": { "type": "string", "format": "date-time" }
+        }
+      },
+      "StatusResponse": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean" },
+          "data": { "type": "object" },
+          "timestamp": { "type": "string", "format": "date-time" }
+        }
+      },
+      "CategoriesResponse": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean" },
+          "data": { "type": "object", "properties": { "categories": { "type": "array", "items": { "type": "string" } }, "count": { "type": "integer" } } },
+          "timestamp": { "type": "string", "format": "date-time" }
+        }
+      }
+    }
+  }
+}

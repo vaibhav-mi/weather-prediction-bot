@@ -1,0 +1,39 @@
+/* components/ImageUpload/ImageUpload.css */
+
+.upload-zone {
+  border: 2px dashed var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 28px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--surface);
+  position: relative;
+  overflow: hidden;
+}
+.upload-zone:hover,
+.upload-zone--drag {
+  border-color: var(--accent-cyan);
+  background: rgba(0,212,255,0.05);
+}
+.upload-zone:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+.upload-zone__preview {
+  width: 100%;
+  max-height: 200px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  display: block;
+}
+.upload-zone__icon   { font-size: 28px; margin-bottom: 10px; opacity: 0.7; }
+.upload-zone__text   { font-size: 14px; color: var(--text-secondary); margin-bottom: 4px; }
+.upload-zone__hint   { font-size: 12px; color: var(--text-muted); letter-spacing: 0.3px; }
+
+.upload-zone__actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}

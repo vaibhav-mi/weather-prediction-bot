@@ -1,0 +1,110 @@
+/* components/Header/Header.css */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 32px;
+  border-bottom: 1px solid var(--glass-border);
+  background: rgba(3,6,15,0.7);
+  backdrop-filter: blur(16px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Logo */
+.header__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.header__logo-icon {
+  font-size: 22px;
+  filter: drop-shadow(0 0 10px rgba(0,212,255,0.4));
+}
+.header__logo-text {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+.header__logo-accent { color: var(--accent-cyan); }
+.header__project-tag {
+  font-size: 10px;
+  color: var(--text-muted);
+  padding: 2px 8px;
+  border: 1px solid var(--glass-border);
+  border-radius: 100px;
+  letter-spacing: 0.5px;
+}
+
+/* Tab nav */
+.header__tabs {
+  display: flex;
+  gap: 2px;
+}
+.tab-btn {
+  padding: 8px 18px;
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.2px;
+}
+.tab-btn:hover  { color: var(--text-secondary); background: var(--surface); }
+.tab-btn.active { color: var(--accent-cyan); background: rgba(0,212,255,0.08); }
+
+/* Right cluster */
+.header__right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Status pill */
+.status-pill {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 100px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass);
+  font-size: 12px;
+}
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.status-dot--active {
+  background: var(--success);
+  box-shadow: 0 0 8px var(--success);
+  animation: pulse 2s infinite;
+}
+.status-dot--idle {
+  background: var(--warning);
+  box-shadow: 0 0 8px var(--warning);
+}
+.status-dot--error {
+  background: var(--danger);
+  box-shadow: 0 0 8px var(--danger);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .header { padding: 14px 16px; }
+  .header__tabs { order: 3; width: 100%; justify-content: center; }
+}
+@media (max-width: 480px) {
+  .header__project-tag { display: none; }
+  .tab-btn { padding: 8px 12px; font-size: 13px; }
+}

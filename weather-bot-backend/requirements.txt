@@ -1,0 +1,45 @@
+# Weather Bot Backend Requirements
+# Install with: pip install -r requirements.txt
+
+# Deep Learning & ML
+tensorflow==2.18.0
+# Keras is bundled with TensorFlow; avoid separate keras pin to prevent conflicts
+scikit-learn>=1.2.2
+
+# Computer Vision
+opencv-python==4.8.0.76
+Pillow==10.0.0
+
+# Web Scraping
+selenium==4.11.2
+beautifulsoup4==4.12.2
+requests==2.31.0
+webdriver-manager==4.0.2
+
+# Data Processing
+numpy>=1.25.0,<2.0
+pandas>=2.1.0
+
+# API Framework
+Flask==2.3.3
+Flask-CORS==4.0.0
+Werkzeug==2.3.7
+
+# Scheduling
+APScheduler==3.10.4
+
+# Utilities
+python-dateutil==2.8.2
+pytz==2023.3
+
+# Optional: For PostgreSQL (if not using SQLite)
+# psycopg2-binary==2.9.7
+
+# Optional: For better logging
+# colorlog==6.7.0
+
+# Development tools (optional)
+# pytest==7.4.2
+# pytest-cov==4.1.0
+# black==23.9.1
+# flake8==6.1.0

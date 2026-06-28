@@ -1,0 +1,51 @@
+/* components/CategoryBreakdown/CategoryBreakdown.css */
+
+.breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.breakdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.breakdown-item__icon {
+  font-size: 15px;
+  width: 22px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.breakdown-item__name {
+  font-size: 13px;
+  color: var(--text-secondary);
+  width: 86px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.breakdown-item__track {
+  flex: 1;
+  height: 5px;
+  background: var(--navy-700);
+  border-radius: 100px;
+  overflow: hidden;
+}
+.breakdown-item__bar {
+  height: 100%;
+  border-radius: 100px;
+  background: var(--navy-400);
+  width: 0%;
+  transition: width 0.7s cubic-bezier(0.34,1.56,0.64,1);
+}
+.breakdown-item__bar--top {
+  background: linear-gradient(90deg, var(--navy-400), var(--accent-cyan));
+}
+.breakdown-item__pct {
+  font-size: 12px;
+  color: var(--text-muted);
+  width: 36px;
+  text-align: right;
+  flex-shrink: 0;
+}
